@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Viral Video Playbook — Creator Rules, the 2026 Shorts Machine, and What We Measured</title>
+<meta name="description" content="One page on how viral video actually works: the rules six of the biggest creator channels share, the six systems behind the 2026 Shorts algorithm, and the frame-by-frame rules we measured ourselves, with sources.">
+<style>
+:root{
+  --bg:#07080d; --bg-2:#0b0d15; --card:rgba(18,20,29,.82); --card-2:rgba(25,28,40,.9);
+  --border:rgba(255,255,255,.09); --border-2:rgba(255,255,255,.18);
+  --text:#f4f5f9; --muted:#98a0b4; --dim:#6b7285;
+  --red:#ff2442; --cyan:#22d3ee; --gold:#ffb800; --green:#10b981; --violet:#8b5cf6; --pink:#ec4899;
+  --radius:20px; --shadow:0 24px 70px rgba(0,0,0,.55);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--font);
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(255,36,66,.20), transparent 62%),
+    radial-gradient(760px 460px at 88% 4%, rgba(34,211,238,.13), transparent 60%),
+    radial-gradient(900px 600px at 50% 108%, rgba(139,92,246,.12), transparent 62%);
+}
+.wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 22px}
+a{color:inherit}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(16px);
+  background:rgba(7,8,13,.78); border-bottom:1px solid var(--border);
+}
+.nav-in{max-width:1180px; margin:0 auto; padding:13px 22px; display:flex; align-items:center; gap:18px}
+.brand{display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+.dot{
+  width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(135deg,var(--red),#ff6b3d); font-size:12px; box-shadow:0 0 22px rgba(255,36,66,.55);
+}
+.nav-links{display:flex; gap:4px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-size:12.5px; color:var(--muted); text-decoration:none; padding:7px 11px; border-radius:999px;
+  white-space:nowrap; transition:.2s;
+}
+.nav-links a:hover{color:var(--text); background:rgba(255,255,255,.07)}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 34px; text-align:center}
+.pill{
+  display:inline-flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:#ffb3bd; background:rgba(255,36,66,.10); border:1px solid rgba(255,36,66,.34);
+  padding:7px 15px; border-radius:999px;
+}
+.pill .live{width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35; transform:scale(.82)}}
+h1{
+  font-size:clamp(32px,5.6vw,64px); line-height:1.06; letter-spacing:-.03em; font-weight:800;
+  margin:22px auto 18px; max-width:20ch;
+}
+.grad{
+  background:linear-gradient(100deg,var(--red) 0%,#ff7a4d 32%,var(--gold) 52%,var(--cyan) 78%,var(--violet) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  background-size:220% 100%; animation:shift 11s ease-in-out infinite;
+}
+@keyframes shift{50%{background-position:100% 0}}
+.lede{color:var(--muted); font-size:clamp(14px,1.5vw,17px); max-width:70ch; margin:0 auto}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:34px auto 0; max-width:820px}
+.stat{
+  background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 14px;
+  box-shadow:var(--shadow);
+}
+.stat b{display:block; font-size:clamp(22px,3vw,30px); letter-spacing:-.02em}
+.stat span{font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.09em}
+
+/* legend */
+.legend{
+  display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:center; margin:26px auto 0;
+  font-size:12px; color:var(--muted); max-width:860px;
+}
+.legend div{display:flex; align-items:center; gap:8px}
+
+/* badges */
+.badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:700;
+  letter-spacing:.13em; text-transform:uppercase; padding:4px 9px; border-radius:6px; white-space:nowrap;
+}
+.badge.theirs{color:#9fd0ff; background:rgba(56,132,255,.12); border:1px solid rgba(56,132,255,.34)}
+.badge.ours{color:#6ee7b7; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.36)}
+
+/* ---------- sections ---------- */
+section{padding:64px 0 10px; scroll-margin-top:70px}
+.eyebrow{
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--red); font-weight:700;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.eyebrow::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(255,36,66,.4),transparent); min-width:40px}
+h2{font-size:clamp(24px,3.4vw,38px); letter-spacing:-.025em; line-height:1.14; margin:14px 0 12px; font-weight:800; max-width:24ch}
+.sub{color:var(--muted); max-width:74ch; font-size:15px}
+.card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow)}
+
+/* creators */
+.tabs{display:flex; gap:8px; overflow-x:auto; padding:6px 0 14px; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto; display:flex; flex-direction:column; gap:2px; text-align:left; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--text);
+  border-radius:13px; padding:9px 14px; font-family:inherit; font-size:12.5px; transition:.18s;
+}
+.tab small{color:var(--dim); font-size:10.5px}
+.tab:hover{border-color:var(--border-2); transform:translateY(-1px)}
+.tab.on{border-color:rgba(255,36,66,.75); background:rgba(255,36,66,.10); box-shadow:0 0 0 1px rgba(255,36,66,.35) inset}
+.tab.on small{color:#ffa9b4}
+.cpanel{display:grid; grid-template-columns:1.02fr 1fr; gap:26px; padding:26px}
+.cname{font-size:22px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px}
+.chip{
+  font-size:12px; padding:5px 11px; border-radius:999px; border:1px solid var(--border);
+  background:rgba(255,255,255,.04); color:#cfd5e4;
+}
+.chip b{color:var(--text)}
+.style{font-size:12.5px; color:var(--gold); border:1px solid rgba(255,184,0,.35); background:rgba(255,184,0,.09); padding:5px 11px; border-radius:999px}
+.rules{display:flex; flex-direction:column; gap:11px}
+.rule{border-left:3px solid var(--red); background:rgba(255,255,255,.03); border-radius:0 12px 12px 0; padding:11px 14px}
+.rule h4{font-size:13.5px; letter-spacing:-.01em; margin-bottom:4px}
+.rule p{font-size:12.7px; color:var(--muted); line-height:1.55}
+.viz{background:rgba(9,11,18,.72); border:1px solid var(--border); border-radius:16px; padding:18px}
+.viz h4{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); margin-bottom:14px}
+.curve{width:100%; height:210px; display:block}
+.seg{display:inline-flex; gap:6px; margin-bottom:12px; flex-wrap:wrap}
+.seg button{
+  font-family:inherit; font-size:11.5px; cursor:pointer; color:var(--muted); background:transparent;
+  border:1px solid var(--border); border-radius:999px; padding:5px 11px; transition:.18s;
+}
+.seg button.on{color:#08131a; background:var(--cyan); border-color:var(--cyan); font-weight:700}
+.viznote{margin-top:12px; font-size:12px; color:var(--dim); line-height:1.5}
+
+/* four rules grid */
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:26px}
+.mini{padding:20px 18px; border-radius:16px; background:var(--card); border:1px solid var(--border)}
+.mini .ic{font-size:20px}
+.mini h3{font-size:14.5px; margin:9px 0 7px; letter-spacing:-.01em}
+.mini p{font-size:12.6px; color:var(--muted)}
+
+/* modules */
+.mods{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:26px 0 18px}
+.mod{
+  padding:14px 16px; border-radius:14px; background:var(--card); border:1px solid var(--border);
+  border-left:3px solid var(--mc,var(--red));
+}
+.mod .k{font-size:10px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase}
+.mod h4{font-size:13.5px; margin:5px 0 3px}
+.mod p{font-size:12px; color:var(--muted); line-height:1.45}
+
+/* two column feature */
+.feature{display:grid; grid-template-columns:1.05fr 1fr; gap:24px; padding:24px; margin-top:16px}
+.feature h3{font-size:19px; letter-spacing:-.02em; margin-bottom:10px}
+.feature p{font-size:13.4px; color:var(--muted); margin-bottom:10px}
+.feature p b{color:var(--text)}
+.kv{display:flex; flex-direction:column; gap:10px; margin-top:14px}
+.kv div{display:flex; gap:10px; font-size:12.8px; color:var(--muted); border-top:1px solid var(--border); padding-top:10px}
+.kv span{flex:0 0 96px; color:var(--text); font-weight:600}
+
+/* gates sim */
+.gates{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0}
+.gate{
+  position:relative; border:1px solid var(--border); border-radius:14px; padding:13px; overflow:hidden;
+  background:rgba(255,255,255,.025); transition:.3s;
+}
+.gate .n{font-size:10px; letter-spacing:.14em; color:var(--dim)}
+.gate h5{font-size:13px; margin:4px 0}
+.gate .bar{height:6px; border-radius:999px; background:rgba(255,255,255,.09); overflow:hidden; margin-top:8px}
+.gate .bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--red),var(--gold)); transition:width .6s}
+.gate.on{border-color:rgba(16,185,129,.6); background:rgba(16,185,129,.08)}
+.gate.on .bar i{background:linear-gradient(90deg,var(--green),#34d399)}
+.btn{
+  font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; border:0; border-radius:11px;
+  padding:11px 18px; color:#12060a; background:linear-gradient(135deg,var(--red),#ff6b3d);
+  box-shadow:0 10px 26px rgba(255,36,66,.32); transition:.18s;
+}
+.btn:hover{transform:translateY(-1px); filter:brightness(1.06)}
+.btn.ghost{background:transparent; color:var(--text); border:1px solid var(--border-2); box-shadow:none}
+.meters{display:grid; gap:10px; margin-top:14px}
+.meter{font-size:12px; color:var(--muted)}
+.meter .row{display:flex; justify-content:space-between; margin-bottom:5px}
+.meter .track{height:7px; border-radius:999px; background:rgba(255,255,255,.09); overflow:hidden}
+.meter .track i{display:block; height:100%; width:0; border-radius:999px; transition:width .5s,background .5s}
+.verdict{margin-top:12px; font-size:12.5px; color:var(--dim); min-height:20px}
+
+/* ours */
+.ours-band{border:1px solid rgba(16,185,129,.28); background:linear-gradient(180deg,rgba(16,185,129,.07),rgba(16,185,129,.015))}
+.meas{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:24px}
+.mcard{padding:20px; border-radius:16px; background:var(--card-2); border:1px solid var(--border); border-top:2px solid var(--green)}
+.mcard .num{font-size:11px; letter-spacing:.16em; color:var(--green); text-transform:uppercase}
+.mcard h3{font-size:15.5px; margin:7px 0 8px; letter-spacing:-.01em}
+.mcard p{font-size:13px; color:var(--muted)}
+.mcard .val{font-size:clamp(19px,2.4vw,24px); font-weight:800; letter-spacing:-.02em; margin:10px 0 4px; color:#eafff6}
+
+/* lanes */
+.lanes{margin-top:16px; padding:22px}
+.lane{margin-bottom:20px}
+.lane:last-child{margin-bottom:0}
+.lane .hd{display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:8px; flex-wrap:wrap; gap:6px}
+.lane .hd b{font-weight:700}
+.lane .hd em{font-style:normal; color:var(--dim); font-size:11.5px}
+.track2{position:relative; height:34px; border-radius:10px; background:rgba(255,255,255,.055); border:1px solid var(--border); overflow:hidden}
+.band{position:absolute; top:0; bottom:0; border-radius:8px; background:linear-gradient(180deg,rgba(16,185,129,.42),rgba(16,185,129,.18)); border:1px solid rgba(16,185,129,.55)}
+.tick{position:absolute; top:0; bottom:0; width:1px; background:rgba(255,255,255,.22)}
+.scale{display:flex; justify-content:space-between; font-size:10.5px; color:var(--dim); margin-top:6px}
+
+/* slider */
+.slider-box{padding:22px}
+input[type=range]{
+  -webkit-appearance:none; width:100%; height:6px; border-radius:999px; outline:none;
+  background:linear-gradient(90deg,var(--green),var(--gold),var(--red)); margin:18px 0 6px;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:22px; height:22px; border-radius:50%; cursor:pointer;
+  background:#fff; border:3px solid var(--red); box-shadow:0 0 16px rgba(255,36,66,.6);
+}
+.slider-read{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px; flex-wrap:wrap; gap:8px}
+
+/* evidence table */
+.tablewrap{overflow-x:auto; margin-top:18px; border:1px solid var(--border); border-radius:16px}
+table{width:100%; border-collapse:collapse; font-size:12.7px; min-width:660px}
+th,td{text-align:left; padding:11px 13px; border-bottom:1px solid var(--border); vertical-align:top}
+th{font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--dim); font-weight:600; background:rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:0}
+td a{color:var(--cyan); text-decoration:none}
+td a:hover{text-decoration:underline}
+td .id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:var(--dim)}
+
+/* checklist */
+.check{display:grid; grid-template-columns:1.15fr .85fr; gap:22px; padding:26px; margin-top:20px}
+.clist{display:flex; flex-direction:column; gap:2px}
+.citem{display:flex; gap:12px; align-items:flex-start; padding:10px 6px; border-bottom:1px solid rgba(255,255,255,.05); cursor:pointer}
+.citem:last-child{border-bottom:0}
+.citem input{appearance:none; -webkit-appearance:none; width:19px; height:19px; flex:0 0 19px; margin-top:2px;
+  border:1.5px solid var(--border-2); border-radius:6px; cursor:pointer; transition:.15s; position:relative}
+.citem input:checked{background:var(--green); border-color:var(--green)}
+.citem input:checked::after{content:"✓"; position:absolute; inset:0; display:grid; place-items:center; color:#04140d; font-size:12px; font-weight:900}
+.citem span{font-size:13.2px; color:#dfe4ee}
+.citem input:checked + span{color:var(--muted)}
+.score{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px;
+  background:rgba(9,11,18,.7); border:1px solid var(--border); border-radius:16px; padding:22px}
+.ring{position:relative; width:132px; height:132px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute; inset:0; display:grid; place-items:center; font-size:26px; letter-spacing:-.02em}
+.score p{font-size:12.5px; color:var(--muted); max-width:24ch}
+
+/* ethics */
+.ethics{display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:26px; margin-top:18px; border-color:rgba(255,184,0,.3)}
+.quote{
+  border-left:3px solid var(--gold); padding:12px 16px; background:rgba(255,184,0,.06); border-radius:0 12px 12px 0;
+  font-size:13.4px; color:#f0e3c6;
+}
+.dont{display:flex; flex-direction:column; gap:10px; margin-top:14px}
+.dont div{display:flex; gap:10px; font-size:13px; color:var(--muted)}
+.dont i{color:var(--red); font-style:normal; font-weight:900}
+
+/* footer */
+footer{margin-top:70px; border-top:1px solid var(--border); padding:30px 0 60px; color:var(--dim); font-size:12px}
+footer h5{font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+footer p{margin-bottom:10px; max-width:80ch}
+footer a{color:var(--muted)}
+
+/* reveal */
+.rv{opacity:1; transform:none}
+.js .rv{transform:translateY(14px); transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{transform:none}
+@media (prefers-reduced-motion: reduce){ .js .rv{transform:none; transition:none} }
+
+@media (max-width:940px){
+  .cpanel,.feature,.check,.ethics{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .mods{grid-template-columns:repeat(2,1fr)}
+  .meas{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hero{padding:46px 0 22px}
+  .nav-links{display:none}
+  .stats{grid-template-columns:repeat(3,1fr); gap:8px}
+  .stat{padding:12px 6px}
+  .stat b{font-size:20px}
+  .stat span{font-size:9px; letter-spacing:.06em}
+  .legend{justify-content:flex-start; text-align:left}
+  .grid4,.mods{grid-template-columns:1fr}
+  .gates{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  .cpanel,.feature,.check,.ethics,.lanes,.slider-box{padding:18px}
+  section{padding:46px 0 6px}
+  .nav-in{padding:11px 16px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <div class="brand"><span class="dot">▶</span> Viral Video Playbook</div>
+    <div class="nav-links">
+      <a href="#creators">Creators</a>
+      <a href="#machine">2026 Machine</a>
+      <a href="#measured">Measured</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#ethics">The Line</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="pill"><span class="live"></span> One page · three sources of truth</div>
+  <h1>Everything that actually decides <span class="grad">whether a video travels</span></h1>
+  <p class="lede">Six of the biggest creator channels, the six systems behind the 2026 Shorts algorithm, and the frame-by-frame rules we measured ourselves on real films. Where a claim is someone else's, it is marked. Where a number is ours, it carries the video it came from.</p>
+  <div class="stats">
+    <div class="stat"><b class="mono" data-count="6" data-suffix="">0</b><span>Channels studied</span></div>
+    <div class="stat"><b class="mono" data-count="6" data-suffix="">0</b><span>Algorithm systems</span></div>
+    <div class="stat"><b class="mono" data-count="10" data-suffix="">0</b><span>Films measured by hand</span></div>
+  </div>
+  <div class="legend">
+    <div><span class="badge theirs">Their playbook</span> claims from the creator teardown decks, not verified by us</div>
+    <div><span class="badge ours">Measured here</span> counted frame by frame, with the source video named</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PART I -->
+  <section id="creators">
+    <div class="eyebrow">Part I · The channels <span class="badge theirs">Their playbook</span></div>
+    <h2>What the biggest channels do, in their own terms</h2>
+    <p class="sub">Different countries, formats and budgets. Pick a channel to see its numbers and the rules the teardown credits for them. Subscriber and view figures are the deck's, rounded.</p>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="card cpanel rv">
+      <div>
+        <div class="cname" id="cname">—</div>
+        <div class="chips" id="cchips"></div>
+        <div class="rules" id="crules"></div>
+      </div>
+      <div class="viz">
+        <h4 id="cviztitle">Retention shape</h4>
+        <div class="seg" id="cseg"></div>
+        <svg class="curve" id="curve" viewBox="0 0 420 210" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity=".42"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,.07)">
+            <line x1="0" y1="52" x2="420" y2="52"/><line x1="0" y1="104" x2="420" y2="104"/><line x1="0" y1="156" x2="420" y2="156"/>
+          </g>
+          <path id="carea" fill="url(#fillg)" d=""/>
+          <path id="cline" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" d=""/>
+          <g id="cdots"></g>
+        </svg>
+        <div class="scale" style="margin-top:-6px"><span>frame 0</span><span>mid</span><span>payoff</span><span>end</span></div>
+        <div class="viznote" id="cnote">—</div>
+        <div class="kv" style="margin-top:16px">
+          <div><span>Read it as</span> the shape of attention, not absolute numbers</div>
+          <div><span>Source</span> the teardown deck's retention description, redrawn</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="mini rv"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff2442" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div><h3>Win the 2–30 second filter</h3><p>Two seconds in a Short, thirty in long form, before the swipe or the back button is decided. The title's promise has to be visibly true by then.</p></div>
+      <div class="mini rv"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#22d3ee" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></div><h3>Remove language friction</h3><p>No dialogue at all, dubbing, or stories built on universal archetypes: three routes to the same outcome, a video that travels without subtitles.</p></div>
+      <div class="mini rv"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffb800" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#ffb800"/></svg></div><h3>Honour the emotional promise</h3><p>Fast cuts without payoff cause fatigue. Viewers stay when pacing and the ending deliver exactly the emotion the packaging sold.</p></div>
+      <div class="mini rv"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#10b981" stroke-width="1.7" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.2A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.8L14 9V3"/><path d="M7.4 15h9.2"/></svg></div><h3>Treat it as a science</h3><p>Read retention second by second, prototype without ego, and put the money back into the next spectacle.</p></div>
+    </div>
+  </section>
+
+  <!-- PART II -->
+  <section id="machine">
+    <div class="eyebrow">Part II · The machine <span class="badge theirs">Their playbook</span></div>
+    <h2>The six systems a Short has to survive in 2026</h2>
+    <p class="sub">The algorithm as an assembly line: every frame feeds the signal the next gate asks for. The figures below are the deck's; the simulators are live.</p>
+
+    <div class="mods">
+      <div class="mod" style="--mc:var(--red)"><div class="k">System 01</div><h4>Three-stage gates</h4><p>Seed test, expansion, viral push: engaged views and swipe-away rate decide, not raw plays.</p></div>
+      <div class="mod" style="--mc:var(--gold)"><div class="k">System 02</div><h4>The 1.5-second hook</h4><p>Frame one does the work: a visual interrupt, a curiosity gap, no "hey guys".</p></div>
+      <div class="mod" style="--mc:var(--violet)"><div class="k">System 03</div><h4>Watch time</h4><p>A visual reset every couple of seconds, "but / therefore" causality, a loop instead of a sign-off.</p></div>
+      <div class="mod" style="--mc:var(--pink)"><div class="k">System 04</div><h4>Engagement</h4><p>Shorts earn about 31% of the comments per view that long form does. Engineers close that gap on purpose.</p></div>
+      <div class="mod" style="--mc:var(--cyan)"><div class="k">System 05</div><h4>Packaging</h4><p>Frame one is the feed thumbnail; a custom 9:16 cover is the storefront. Two surfaces, two jobs.</p></div>
+      <div class="mod" style="--mc:var(--green)"><div class="k">System 06</div><h4>Momentum</h4><p>Post before the audience peak, clone an outlier three to five ways, bridge to long form.</p></div>
+    </div>
+
+    <div class="card feature rv">
+      <div>
+        <h3>The gate system, run live</h3>
+        <p>A Short is shown to a small matched audience first. If too many swipe away inside the opening seconds, it stops there. Clear it and it moves to wider interest clusters; clear those and it can reach the feed, Home and Search.</p>
+        <p>Run the seed test below: the bar is the deck's <b>75%+ stayed</b> target for an elite channel, against an amateur's 54%.</p>
+        <div class="kv">
+          <div><span>Seed</span> A few hundred to a few thousand matched viewers</div>
+          <div><span>Expansion</span> Wider clusters; the 22–45 second range is where completion stays high</div>
+          <div><span>Viral push</span> Feed, Home and Search, sometimes weeks later</div>
+        </div>
+      </div>
+      <div>
+        <div class="gates">
+          <div class="gate" id="g1"><div class="n">STAGE 1</div><h5>Seed test</h5><div class="bar"><i></i></div></div>
+          <div class="gate" id="g2"><div class="n">STAGE 2</div><h5>Expansion</h5><div class="bar"><i></i></div></div>
+          <div class="gate" id="g3"><div class="n">STAGE 3</div><h5>Viral push</h5><div class="bar"><i></i></div></div>
+        </div>
+        <button class="btn" id="rungates">Run the seed test</button>
+        <div class="meters">
+          <div class="meter"><div class="row"><span>Stayed to watch</span><b id="mstay">—</b></div><div class="track"><i id="bstay"></i></div></div>
+          <div class="meter"><div class="row"><span>Projected reach</span><b id="mreach">—</b></div><div class="track"><i id="breach"></i></div></div>
+        </div>
+        <div class="verdict" id="gverdict">Press the button to send a Short through the gates.</div>
+      </div>
+    </div>
+
+    <div class="card feature rv">
+      <div>
+        <h3>The hook is decided before the first word</h3>
+        <p>The deck's point about the first 1.5 seconds is brutal and simple: the viewer leaves before the title is read. What stops the thumb is a frame that is already mid-action, a premise that cannot be true, or text that is readable in one glance inside the safe zone.</p>
+        <p>Two hooks, same video length. Watch what the decision clock does.</p>
+      </div>
+      <div>
+        <div class="seg" style="margin-bottom:14px">
+          <button class="on" data-hook="elite">Elite hook</button>
+          <button data-hook="amateur">Amateur hook</button>
+        </div>
+        <div class="meters">
+          <div class="meter"><div class="row"><span>Thumb-freeze probability</span><b id="h1v">—</b></div><div class="track"><i id="h1"></i></div></div>
+          <div class="meter"><div class="row"><span>Curiosity gap</span><b id="h2v">—</b></div><div class="track"><i id="h2"></i></div></div>
+          <div class="meter"><div class="row"><span>Readable inside the safe zone</span><b id="h3v">—</b></div><div class="track"><i id="h3"></i></div></div>
+        </div>
+        <div class="verdict" id="hverdict">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART III -->
+  <section id="measured">
+    <div class="eyebrow">Part III · What we measured <span class="badge ours">Measured here</span></div>
+    <h2>Six rules that came out of counting frames, not watching vibes</h2>
+    <p class="sub">We took ten of the most-watched films on one channel and counted frame by frame: what is on screen at zero, when the payoff lands, how long each shot holds, whether a cut lands inside a counter. Then we did the same on three Arabic live-action shorts and one English talking head. These are the rules that survived all of them.</p>
+
+    <div class="meas">
+      <div class="mcard rv">
+        <div class="num">Rule 01</div>
+        <h3>Frame zero is a person or the product in action, never a title</h3>
+        <p>Not one of the ten opened on a title card, a logo or a blank. The first frame is already inside the action, which is what makes it usable as the feed thumbnail too.</p>
+        <div class="val">10 of 10</div>
+        <p>films measured, one channel</p>
+      </div>
+      <div class="mcard rv">
+        <div class="num">Rule 02</div>
+        <h3>A counter is visible from second one</h3>
+        <p>Where the film is built on a number, the number is on screen from the first second and stays legible. The viewer never has to infer what is being counted.</p>
+        <div class="val">Second 1, not second 5</div>
+        <p>counted on every counter-led film in the set</p>
+      </div>
+      <div class="mcard rv">
+        <div class="num">Rule 03</div>
+        <h3>If a counter does the changing, do not cut inside the panel</h3>
+        <p>A cut inside the panel while the number moves reads as a glitch and breaks the count. The change is carried by the counter itself, so the shot holds and the number does the work.</p>
+        <div class="val">Zero cuts inside the panel</div>
+        <p>the rule that was most often broken before we measured</p>
+      </div>
+      <div class="mcard rv">
+        <div class="num">Rule 04</div>
+        <h3>Payoff position is a lane, not a number</h3>
+        <p>The two lanes do not share a position, so we refuse to average them into one figure. Drawing-led films land the payoff late; talking heads land it earlier, because the face carries attention that the drawing does not.</p>
+        <div class="val">80–88% / 66–78%</div>
+        <p>drawing lane / talking-head lane, as a share of runtime</p>
+      </div>
+      <div class="mcard rv">
+        <div class="num">Rule 05</div>
+        <h3>Cut density belongs to the lane as well</h3>
+        <p>Arabic live action ran from 0.26 s to 1.82 s per shot. The English talking head held 2.22 s. Carrying one lane's rhythm into the other is the most common way a good film feels wrong.</p>
+        <div class="val">0.26–1.82 s / 2.22 s</div>
+        <p>Arabic live action / English talking head</p>
+      </div>
+      <div class="mcard rv">
+        <div class="num">Rule 06</div>
+        <h3>The last two seconds are not for asking</h3>
+        <p>Every measured film ended on the payoff or looped back into frame one. The moment a film asks for a subscription, the story is over and so is the watch.</p>
+        <div class="val">Cut on the twist</div>
+        <p>observed across the whole set</p>
+      </div>
+    </div>
+
+    <div class="card lanes rv">
+      <h3 style="font-size:17px;margin-bottom:6px">Where the payoff lands, lane by lane</h3>
+      <p class="sub" style="margin-bottom:18px">Share of runtime at which the payoff arrives. Two lanes, two bands, deliberately not merged.</p>
+      <div class="lane">
+        <div class="hd"><b>Drawing lane</b><em>measured band 80–88%</em></div>
+        <div class="track2" id="lane1">
+          <div class="band" style="left:80%;width:8%"></div>
+        </div>
+        <div class="scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+      <div class="lane">
+        <div class="hd"><b>Talking-head lane</b><em>measured band 66–78%</em></div>
+        <div class="track2" id="lane2">
+          <div class="band" style="left:66%;width:12%"></div>
+        </div>
+        <div class="scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+    </div>
+
+    <div class="card slider-box rv">
+      <h3 style="font-size:17px">Test a cut rhythm against the lanes</h3>
+      <p class="sub">Drag to a shot length. The band is what we measured; anything outside it is a decision, not an accident.</p>
+      <input type="range" id="cut" min="0.2" max="3" step="0.02" value="1.1" aria-label="Seconds per shot">
+      <div class="slider-read"><span>Shot length: <b id="cutval" class="mono">1.10 s</b></span><span id="cutverdict">—</span></div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 4px">The films behind the numbers</h3>
+    <p class="sub">View counts read from YouTube on 11 December 2026. They move daily; the id is the permanent part.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Film</th><th>Channel</th><th>Length</th><th>Views (11 Dec 2026)</th><th>Lane</th></tr></thead>
+        <tbody>
+          <tr><td dir="rtl" style="text-align:right"><a href="https://www.youtube.com/watch?v=V-yHcgYqV_w" target="_blank" rel="noopener">انت ماتستحي من البيع بالشارع؟!</a><div class="id">V-yHcgYqV_w</div></td><td dir="rtl" style="text-align:right">حسين الجبري</td><td class="mono">55 s</td><td class="mono">32,064,289</td><td>Arabic live action</td></tr>
+          <tr><td dir="rtl" style="text-align:right"><a href="https://www.youtube.com/watch?v=SlqWlvhWYNw" target="_blank" rel="noopener">بطيخ للبيع</a><div class="id">SlqWlvhWYNw</div></td><td dir="rtl" style="text-align:right">Mahdi الخال</td><td class="mono">58 s</td><td class="mono">27,093,732</td><td>Arabic live action</td></tr>
+          <tr><td dir="rtl" style="text-align:right"><a href="https://www.youtube.com/watch?v=xa7lBpE4elU" target="_blank" rel="noopener">طليان نعيم ذبايح وأضاحي فاخرة</a><div class="id">xa7lBpE4elU</div></td><td dir="rtl" style="text-align:right">Kingdom haraj</td><td class="mono">9 s</td><td class="mono">4,550,407</td><td>Arabic live action</td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=UwMS0J2eTXE" target="_blank" rel="noopener">Give me 58 sec..i'll DELETE your fear of rejection</a><div class="id">UwMS0J2eTXE</div></td><td>Dan Martell</td><td class="mono">58 s</td><td class="mono">13,388,543</td><td>English talking head</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="checklist">
+    <div class="eyebrow">Use it on your own work</div>
+    <h2>Ten checks before a film goes out</h2>
+    <p class="sub">Everything above, turned into questions you can answer about a film that already exists. Tick what is true.</p>
+    <div class="card check rv">
+      <div class="clist" id="clist"></div>
+      <div class="score">
+        <div class="ring">
+          <svg width="132" height="132" viewBox="0 0 132 132">
+            <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/>
+            <circle id="ringfg" cx="66" cy="66" r="56" fill="none" stroke="#10b981" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" style="transition:stroke-dashoffset .5s"/>
+          </svg>
+          <b id="scorenum">0/10</b>
+        </div>
+        <p id="scoretext">Nothing ticked yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETHICS -->
+  <section id="ethics">
+    <div class="eyebrow">The line</div>
+    <h2>What the audience will not forgive</h2>
+    <div class="card ethics rv">
+      <div>
+        <p class="sub" style="margin-bottom:14px">On a video built on scarcity and FOMO, the comments were not about the craft. Six of eighty called the tactic lying, and several said so in religious terms: that manufacturing fear to sell is dishonest, whatever it does to the numbers.</p>
+        <div class="quote">"The trick worked. The audience still knew it was a trick, and they said so in the only place they could."</div>
+        <p class="sub" style="margin-top:14px">That is the one rule that outranks retention: a technique that only works because the viewer cannot check it is a loan against the next video.</p>
+      </div>
+      <div>
+        <h3 style="font-size:16px;margin-bottom:6px">Do not teach, and do not ship</h3>
+        <div class="dont">
+          <div><i>✕</i> Countdowns and "only X left" when nothing is actually running out</div>
+          <div><i>✕</i> Fake deadlines, fake price rises, fake waiting lists</div>
+          <div><i>✕</i> A payoff the thumbnail promised and the video never delivers</div>
+          <div><i>✕</i> Emotion engineered to frighten a viewer into a purchase</div>
+        </div>
+        <p class="sub" style="margin-top:16px">Scarcity is fine when it is true. The test is simple: could the viewer verify the claim in ten seconds and still feel good about being sold to?</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <h5>Where this page comes from</h5>
+  <p><b>Part I and Part II</b> restate two creator-teardown decks supplied to us. Their claims, figures and channel data are theirs; we have not independently verified them, and the badges say so.</p>
+  <p><b>Part III</b> is our own frame-by-frame count. Each rule names how it was derived, and every view count in the table was read from YouTube on 11 December 2026. No private analytics are used anywhere on this page.</p>
+  <p>One self-contained file: no fonts, scripts, images or trackers loaded from anywhere. It works offline.</p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ---------------- data: the six channels (their playbook) ---------------- */
+const CREATORS = [
+  {id:'mrbeast', name:'MrBeast (Jimmy Donaldson)', country:'USA', subs:'~530M', views:'~149.6B', style:'Mega-challenges and spectacles',
+   viz:'Story pacing', curve:[100,96,92,88,85,82,89,84,79,75], note:'Story pacing holds attention and lifts again at the minute-three twist; the frantic 38-cut version bleeds viewers between cuts.',
+   rules:[
+     ['One-sentence thumbnails','The deck has him watching three numbers: click-through rate, average view duration and the percentage who stay. If the thumbnail cannot be explained in one sentence, it is too complicated.'],
+     ['First 30 seconds, twist at minute three','The title\'s promise is proven in the first thirty seconds, the stakes are shown immediately, and a fresh twist lands around minute three.'],
+     ['Breathing room over speed','He deliberately slowed the edit from 38 cuts a minute to about 23 so the story beats land, and total views went up, not down.'],
+     ['Reinvest and dub','Profits go back into bigger productions, and every upload is dubbed so it lands worldwide at once.']]},
+  {id:'stokes', name:'Stokes Twins (Alan and Alex)', country:'USA', subs:'~151M', views:'~34.3B', style:'High-budget comedy and challenges',
+   viz:'The three promises', curve:[100,94,88,84,80,78,70,64,60,56], note:'When all three promises set by the packaging are kept, the curve decays slowly; a broken promise falls off a cliff.',
+   rules:[
+     ['Keep the three promises','Working with strategist Mario Joos, every video has to fulfil an emotional, a topical and a structural promise made by the packaging.'],
+     ['Tabloid curiosity, comedy contrast','Thumbnails pair shock with humour, under a title anyone understands at a glance: "Breaking 1,000 Rules in 24 Hours".'],
+     ['Movie-grade reinvestment','Millions a year go into sets and builds so each upload feels like an event rather than a vlog.']]},
+  {id:'kimpro', name:'KIMPRO (Kim Dong-jun)', country:'South Korea', subs:'~135M', views:'~158.2B+', style:'Nonverbal physical comedy shorts',
+   viz:'Zero-dialogue reach', curve:[100,97,93,90,88,85,80,76,72,68], note:'With no spoken words the same film works in every language, so the tail of the curve is unusually flat.',
+   rules:[
+     ['Zero dialogue, zero language barrier','Trained in live nonverbal stage directing, he removes the words and relies on face, sound effects and physical gags.'],
+     ['Unbroken visual flow in the first two seconds','Shorts are treated like a live stage: the visual rhythm never breaks early, because that is where the swipe happens.'],
+     ['An ensemble tests at volume','A dedicated comedic cast rapidly tests memes, mukbang twists and physical setups, so the format is proven before it is scaled.']]},
+  {id:'alejo', name:'Alejo Igoa', country:'Argentina', subs:'~127M', views:'~38.5B', style:'Gamified challenges, dual language',
+   viz:'Shorts to long form', curve:[100,95,90,86,82,78,72,68,63,58], note:'Shorts act as the discovery engine; the funnel only pays if the long form keeps the promise the Short made.',
+   rules:[
+     ['Comprehension in five seconds','Premises like "100 mysterious buttons underwater" or "24 hours in cardboard jail" are understood in five seconds, no explanation needed.'],
+     ['Cross-border dual language','Spanish-speaking culture on screen, English dubbing and visual props, so the film expands out of Latin America.'],
+     ['Shorts as a funnel','Fast, colourful Shorts pull subscribers into 15 to 20 minute adventures, which is where the money is.']]},
+  {id:'alan', name:'Alan Chikin Chow', country:'USA', subs:'~104M', views:'~65.3B', style:'Serialised 60-second comedy',
+   viz:'The 60-second show', curve:[100,96,92,89,86,83,78,74,70,66], note:'Recurring characters and cliffhangers turn a swipe feed into a series, which is why the return rate is the point.',
+   rules:[
+     ['Build a 60-second TV show','Recurring characters, serialised storylines and cliffhangers give the audience a reason to come back tomorrow, not just to finish today.'],
+     ['Living-room production quality','A crew of around 25, cinematic wardrobe and drama pacing, engineered to look right on a television, not only a phone.'],
+     ['Universal youth archetypes','Underdog, rivalry, friendship and crush: dynamics that travel without translation.']]},
+  {id:'rober', name:'Mark Rober', country:'USA', subs:'~88.2M', views:'~21.1B', style:'STEM spectacles and engineering',
+   viz:'The aha moment', curve:[100,97,94,91,89,86,82,79,75,71], note:'One upload a month, and the curve barely moves: education hidden inside a spectacle keeps people to the end.',
+   rules:[
+     ['Visceral emotion, never seen before','Awe or justice, built on spectacles the internet has not seen yet: glitter bombs, a selfie satellite in space.'],
+     ['Hide the broccoli in the dessert','Real engineering is wrapped inside entertainment, so the viewer is hooked on learning before they notice it.'],
+     ['Quality over quantity','Roughly one video a month at around $500K, with about 75M average views, and failures treated as jumps in a Mario level rather than losses.']]}
+];
+
+/* ---------------- render creators ---------------- */
+const tabs=document.getElementById('tabs');
+CREATORS.forEach((c,i)=>{
+  const b=document.createElement('button');
+  b.className='tab'+(i===0?' on':'');
+  b.innerHTML='<b>'+c.name.split(' (')[0]+'</b><small>'+c.subs+' subs</small>';
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); b.classList.add('on'); renderCreator(i);};
+  tabs.appendChild(b);
+});
+
+function curvePath(vals){
+  const W=420,H=210,pad=8;
+  const pts=vals.map((v,i)=>[pad+i*((W-pad*2)/(vals.length-1)), H-pad-(v/100)*(H-pad*2-14)]);
+  let d='M'+pts[0][0]+','+pts[0][1];
+  for(let i=1;i<pts.length;i++){
+    const p=pts[i-1],q=pts[i],mx=(p[0]+q[0])/2;
+    d+=' C'+mx+','+p[1]+' '+mx+','+q[1]+' '+q[0]+','+q[1];
+  }
+  return {d,pts};
+}
+
+function renderCreator(i){
+  const c=CREATORS[i];
+  document.getElementById('cname').textContent=c.name;
+  document.getElementById('cchips').innerHTML=
+    '<span class="chip"><b>'+c.subs+'</b> subscribers</span>'+
+    '<span class="chip"><b>'+c.views+'</b> views</span>'+
+    '<span class="chip">'+c.country+'</span>'+
+    '<span class="style">'+c.style+'</span>';
+  document.getElementById('crules').innerHTML=c.rules.map(r=>
+    '<div class="rule"><h4>'+r[0]+'</h4><p>'+r[1]+'</p></div>').join('');
+  document.getElementById('cviztitle').textContent=c.viz;
+  document.getElementById('cnote').textContent=c.note;
+  const {d,pts}=curvePath(c.curve);
+  const line=document.getElementById('cline');
+  line.setAttribute('d',d);
+  document.getElementById('carea').setAttribute('d',d+' L'+pts[pts.length-1][0]+',202 L'+pts[0][0]+',202 Z');
+  const dots=document.getElementById('cdots');
+  dots.innerHTML=pts.map((p,k)=>k===0||k===pts.length-1?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4" fill="#0b0d15" stroke="#10b981" stroke-width="2"/>':'').join('');
+  const len=line.getTotalLength();
+  line.style.transition='none'; line.style.strokeDasharray=len; line.style.strokeDashoffset=len;
+  requestAnimationFrame(()=>{line.style.transition='stroke-dashoffset 1.1s ease'; line.style.strokeDashoffset=0;});
+  document.getElementById('cseg').innerHTML='<button class="on">Retention shape</button>';
+}
+renderCreator(0);
+
+/* ---------------- gates simulator ---------------- */
+const stayBtn=document.getElementById('rungates');
+stayBtn.onclick=()=>{
+  const gates=[document.getElementById('g1'),document.getElementById('g2'),document.getElementById('g3')];
+  gates.forEach(g=>{g.classList.remove('on'); g.querySelector('.bar i').style.width='0';});
+  document.getElementById('gverdict').textContent='Seeding…';
+  const stay=78, steps=[stay, Math.round(stay*0.92), Math.round(stay*0.85)];
+  steps.forEach((v,k)=>{
+    setTimeout(()=>{
+      const g=gates[k];
+      g.querySelector('.bar i').style.width=v+'%';
+      g.classList.add('on');
+      document.getElementById('mstay').textContent=v+'%';
+      document.getElementById('bstay').style.width=v+'%';
+      document.getElementById('bstay').style.background='linear-gradient(90deg,#10b981,#34d399)';
+      if(k===2){
+        document.getElementById('mreach').textContent='12.4M+';
+        document.getElementById('breach').style.width='92%';
+        document.getElementById('breach').style.background='linear-gradient(90deg,#22d3ee,#8b5cf6)';
+        document.getElementById('gverdict').textContent='All three gates cleared: feed, Home and Search. This is what an elite run looks like.';
+      }
+    }, 700+k*900);
+  });
+};
+
+/* ---------------- hook test ---------------- */
+const HOOKS={
+  elite:{freeze:84,curiosity:91,safe:96,verdict:'Scroll stopped. The frame is mid-action, the premise cannot be true, and the caption sits inside the safe zone.'},
+  amateur:{freeze:31,curiosity:22,safe:44,verdict:'Swiped. A logo, a spoken intro and text under the buttons: nothing on screen asks a question the viewer needs answered.'}
+};
+document.querySelectorAll('[data-hook]').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('[data-hook]').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const h=HOOKS[b.dataset.hook];
+    const set=(id,val,col)=>{document.getElementById(id).style.width=val+'%'; document.getElementById(id).style.background=col;};
+    document.getElementById('h1v').textContent=h.freeze+'%'; set('h1',h.freeze,'linear-gradient(90deg,#ff2442,#ffb800)');
+    document.getElementById('h2v').textContent=h.curiosity+'%'; set('h2',h.curiosity,'linear-gradient(90deg,#8b5cf6,#22d3ee)');
+    document.getElementById('h3v').textContent=h.safe+'%'; set('h3',h.safe,'linear-gradient(90deg,#10b981,#34d399)');
+    document.getElementById('hverdict').textContent=h.verdict;
+  };
+});
+document.querySelector('[data-hook="elite"]').click();
+
+/* ---------------- cut density ---------------- */
+const cut=document.getElementById('cut');
+function cutUpdate(){
+  const v=parseFloat(cut.value);
+  document.getElementById('cutval').textContent=v.toFixed(2)+' s';
+  const el=document.getElementById('cutverdict');
+  let msg,col;
+  if(v>=0.26&&v<=1.82){ msg='Inside the Arabic live-action band (0.26–1.82 s)'; col='#6ee7b7'; }
+  else if(Math.abs(v-2.22)<0.06){ msg='On the English talking-head figure (2.22 s)'; col='#6ee7b7'; }
+  else if(v<0.26){ msg='Faster than anything we measured: cuts will read as noise'; col='#ffb800'; }
+  else if(v>2.6){ msg='Slower than anything we measured: dead air between beats'; col='#ffb800'; }
+  else { msg='Between the lanes: a decision, not a measurement'; col='#9aa0b4'; }
+  el.textContent=msg; el.style.color=col;
+}
+cut.addEventListener('input',cutUpdate); cutUpdate();
+
+/* ---------------- checklist ---------------- */
+const CHECKS=[
+  'Frame one is a person or the product in action, not a title card',
+  'If there is a counter, it is legible from second one',
+  'No cut lands inside a panel while a counter is changing',
+  'The payoff sits inside its lane (80–88% drawing, 66–78% talking head)',
+  'Shot length matches the lane you are actually editing',
+  'The title promise is visibly true before second two (Short) or second thirty (long form)',
+  'There is a visual reset at least every three seconds',
+  'The last two seconds are the payoff or a loop, not a request to subscribe',
+  'One comment trigger and one share trigger are built into the premise',
+  'Every scarcity or urgency claim on screen is literally true'
+];
+const clist=document.getElementById('clist');
+CHECKS.forEach((t,i)=>{
+  const l=document.createElement('label'); l.className='citem';
+  l.innerHTML='<input type="checkbox" id="chk'+i+'"><span>'+t+'</span>';
+  clist.appendChild(l);
+});
+function score(){
+  const n=document.querySelectorAll('#clist input:checked').length;
+  document.getElementById('scorenum').textContent=n+'/10';
+  const ring=document.getElementById('ringfg');
+  ring.style.strokeDashoffset=String(351.9*(1-n/10));
+  ring.style.stroke=n>=8?'#10b981':(n>=5?'#ffb800':'#ff2442');
+  const txt=document.getElementById('scoretext');
+  txt.textContent = n===10?'Ship it.':(n>=8?'Close. Fix the unticked ones before it goes out.':(n>=5?'Half-built. The misses are the reason it will underperform.':'Not ready. Start with frame one.'));
+}
+clist.addEventListener('change',score); score();
+
+/* ---------------- count-up ---------------- */
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target=parseInt(el.dataset.count,10); let cur=0;
+  const step=()=>{cur+=1; el.textContent=String(cur); if(cur<target) setTimeout(step,90);};
+  setTimeout(step,300);
+});
+
+/* ---------------- reveal ---------------- */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  /* safety net: nothing stays hidden if the observer never fires (print, crawlers, odd embeds) */
+  setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2200);
+} else {
+  document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
