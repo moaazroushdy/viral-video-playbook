@@ -156,6 +156,12 @@ h2{font-size:clamp(24px,3.4vw,38px); letter-spacing:-.025em; line-height:1.14; m
 .mod .k{font-size:10px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase}
 .mod h4{font-size:13.5px; margin:5px 0 3px}
 .mod p{font-size:12px; color:var(--muted); line-height:1.45}
+.mod .vline{margin-top:10px; padding-top:9px; border-top:1px solid rgba(255,255,255,.08); font-size:11.6px; line-height:1.5; color:var(--muted)}
+.mod .vline div{margin-top:3px}
+.tag{display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:1px 6px; border-radius:4px; margin-right:6px; vertical-align:1px}
+.tag.ok{color:#062b1d; background:#6ee7b7}
+.tag.dk{color:#2a1c02; background:#ffcf6b}
+.tag.no{color:#2a0710; background:#ff9db0}
 
 /* two column feature */
 .feature{display:grid; grid-template-columns:1.05fr 1fr; gap:24px; padding:24px; margin-top:16px}
@@ -378,24 +384,24 @@ footer a{color:var(--muted)}
 
   <!-- PART II -->
   <section id="machine">
-    <div class="eyebrow">Part II · The machine <span class="badge theirs">Their playbook</span></div>
-    <h2>The six systems a Short has to survive in 2026</h2>
-    <p class="sub">The algorithm as an assembly line: every frame feeds the signal the next gate asks for. The figures below are the deck's; the simulators are live.</p>
+    <div class="eyebrow">Part II · Claims under test <span class="badge theirs">Their playbook</span></div>
+    <h2>Six claims about the Shorts machine, and what we could confirm</h2>
+    <p class="sub">This part is the deck's model of how Shorts are distributed. We checked each claim against what the platform has actually said. Under every card: <b style="color:#6ee7b7">confirmed</b> where a source backs it, <b style="color:#ffcf6b">deck's own</b> where it is the deck's construction. Nothing here is presented as platform mechanism unless it is marked confirmed.</p>
 
     <div class="mods">
-      <div class="mod" style="--mc:var(--red)"><div class="k">System 01</div><h4>Three-stage gates</h4><p>Seed test, expansion, viral push: engaged views and swipe-away rate decide, not raw plays.</p></div>
-      <div class="mod" style="--mc:var(--gold)"><div class="k">System 02</div><h4>The 1.5-second hook</h4><p>Frame one does the work: a visual interrupt, a curiosity gap, no "hey guys".</p></div>
-      <div class="mod" style="--mc:var(--violet)"><div class="k">System 03</div><h4>Watch time</h4><p>A visual reset every couple of seconds, "but / therefore" causality, a loop instead of a sign-off.</p></div>
-      <div class="mod" style="--mc:var(--pink)"><div class="k">System 04</div><h4>Engagement</h4><p>Shorts earn about 31% of the comments per view that long form does. Engineers close that gap on purpose.</p></div>
-      <div class="mod" style="--mc:var(--cyan)"><div class="k">System 05</div><h4>Packaging</h4><p>Frame one is the feed thumbnail; a custom 9:16 cover is the storefront. Two surfaces, two jobs.</p></div>
-      <div class="mod" style="--mc:var(--green)"><div class="k">System 06</div><h4>Momentum</h4><p>Post before the audience peak, clone an outlier three to five ways, bridge to long form.</p></div>
+      <div class="mod" style="--mc:var(--red)"><div class="k">Claim 01</div><h4>Three-stage gates</h4><p>Seed test, expansion, viral push: engaged views and swipe-away rate decide, not raw plays.</p><div class="vline"><div><span class="tag ok">Confirmed</span>A seed audience is real: YouTube's Shorts lead described it in August 2023.</div><div><span class="tag dk">Deck's own</span>The three stage names, their triggers and every threshold (the 30% swipe, the 22–45 s range, the 75%+ target).</div></div></div>
+      <div class="mod" style="--mc:var(--gold)"><div class="k">Claim 02</div><h4>The 1.5-second hook</h4><p>Frame one does the work: a visual interrupt, a curiosity gap, no "hey guys".</p><div class="vline"><div><span class="tag ok">Confirmed</span>The opening seconds decide the swipe: the window is real.</div><div><span class="tag no">No published number</span>1.5 s is not a YouTube figure. It comes from ad-recall research, and other marketing pages put the same window at 2 s and 3 s with no sample, date or method. Ad recall is not feed behaviour.</div></div></div>
+      <div class="mod" style="--mc:var(--violet)"><div class="k">Claim 03</div><h4>Watch time</h4><p>A visual reset every couple of seconds, "but / therefore" causality, a loop instead of a sign-off.</p><div class="vline"><div><span class="tag dk">Deck's own</span>Editing craft, not published mechanism: no platform threshold exists for a two-second reset or for but/therefore pacing.</div></div></div>
+      <div class="mod" style="--mc:var(--pink)"><div class="k">Claim 04</div><h4>Engagement</h4><p>Shorts earn about 31% of the comments per view that long form does. Engineers close that gap on purpose.</p><div class="vline"><div><span class="tag dk">Deck's own</span>The 31% figure arrives with no source, sample or date in the deck. We could not confirm it, so treat it as an illustration.</div></div></div>
+      <div class="mod" style="--mc:var(--cyan)"><div class="k">Claim 05</div><h4>Packaging</h4><p>Frame one is the feed thumbnail; a custom 9:16 cover is the storefront. Two surfaces, two jobs.</p><div class="vline"><div><span class="tag dk">Deck's own</span>The 2:3 crop guidance and the surface split are the deck's. We did not verify the platform rules behind them.</div></div></div>
+      <div class="mod" style="--mc:var(--green)"><div class="k">Claim 06</div><h4>Momentum</h4><p>Post before the audience peak, clone an outlier three to five ways, bridge to long form.</p><div class="vline"><div><span class="tag dk">Deck's own</span>Cadence and timing are the deck's advice. Its own text concedes timing is not a ranking factor.</div></div></div>
     </div>
 
     <div class="card feature rv">
       <div>
-        <h3>The gate system, run live</h3>
+        <h3>The deck's gate model, run live</h3>
         <p>A Short is shown to a small matched audience first. If too many swipe away inside the opening seconds, it stops there. Clear it and it moves to wider interest clusters; clear those and it can reach the feed, Home and Search.</p>
-        <p>Run the seed test below: the bar is the deck's <b>75%+ stayed</b> target for an elite channel, against an amateur's 54%.</p>
+        <p>Run it below, but read it as a demonstration of the deck's model, not of YouTube's. The <b>75%+</b> elite target and the <b>54%</b> amateur comparison are the deck's numbers; no threshold of this kind has been published by YouTube.</p>
         <div class="kv">
           <div><span>Seed</span> A few hundred to a few thousand matched viewers</div>
           <div><span>Expansion</span> Wider clusters; the 22–45 second range is where completion stays high</div>
@@ -414,6 +420,7 @@ footer a{color:var(--muted)}
           <div class="meter"><div class="row"><span>Projected reach</span><b id="mreach">—</b></div><div class="track"><i id="breach"></i></div></div>
         </div>
         <div class="verdict" id="gverdict">Press the button to send a Short through the gates.</div>
+        <div class="viznote" style="margin-top:8px">This simulator is an illustration of the deck's three stages. The values are fixed for the demo and are not measured from any real Short.</div>
       </div>
     </div>
 
@@ -422,6 +429,7 @@ footer a{color:var(--muted)}
         <h3>The hook is decided before the first word</h3>
         <p>The deck's point about the first 1.5 seconds is brutal and simple: the viewer leaves before the title is read. What stops the thumb is a frame that is already mid-action, a premise that cannot be true, or text that is readable in one glance inside the safe zone.</p>
         <p>Two hooks, same video length. Watch what the decision clock does.</p>
+        <p style="font-size:12.4px;color:var(--muted)"><span class="tag ok">Confirmed</span>The opening seconds matter. <span class="tag no">No published number</span>The 1.5 s figure is ad-recall research, not a feed threshold, and the meters below are the deck's illustration.</p>
       </div>
       <div>
         <div class="seg" style="margin-bottom:14px">
