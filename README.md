@@ -52,3 +52,7 @@ avg>=8/no axis<7, Docker-terminal golden anchor, no full render/build before
 proof frame passes, predicted-vs-owner-verdict ledger. Openings: 5–8 candidates,
 muted first-2s topic+stakes+open question. Every transition declares intentional
 SFX or deliberate silence with reason in the SFX ledger; QC fails missing declarations.
+
+## Motion-Graphics Style Clone (owner order 2026-12-19)
+
+Reference-video style extraction lives at `skills/motion-graphics-style-clone/SKILL.md` (forensic Phase 1 -> reusable style package Phase 2 -> validation Phase 3). Pipeline rule: when the owner sends a reference video and asks for its style (انسخ الستايل / اعمل زي الفيديو ده), run this skill first — measure HEX palette, type %H, motion ms+easing/stagger/overshoot, scene table, parameterized templates — then produce inside this repo's pipeline. Viral Stage 0, bounded hill-climbing tournaments, proof frame, captions-artistry, Arabic RTL words-only, SFX per transition. Style only; never copyrighted characters/logos/music.
