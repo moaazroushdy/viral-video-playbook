@@ -71,3 +71,15 @@ silence per row fill. Bounded hill-climb tournament on list title, row
 order, fill timing; measure stayed/VVSA, APV/completion, rewatch, share/save
 vs comparable work, one variable per test. Evidence: Logan Forsyth breakdown
 (8.3M -> 43.9M creator-reported repost example, not controlled proof).
+
+## Abdo Builds Things skills in this pipeline (owner order 2026-12-19)
+
+Extracted by studying the Abdo Builds Things channel; canonical source: https://github.com/moaazroushdy/abdo-builds-things-skills (money figures there are the creator's claims pre-expenses, never profit promises). Invoke each skill at its pipeline stage, not as parked files:
+
+- `skills/abdo-builds-things/code-cartoon-channel/SKILL.md` — idea/script stage: measured style + approved start frame + voice-first before any animation/render.
+- `skills/abdo-builds-things/agent-qc-before-delivery/SKILL.md` — pre-delivery gate: contact sheet, reference comparison, invented-items file before owner sees output.
+- `skills/abdo-builds-things/shorts-proof-of-work/SKILL.md` — publish cadence: proof-of-work Shorts that sell the long video and clients.
+- `skills/abdo-builds-things/content-money-math/SKILL.md` — Stage 0 greenlight: RPM/break-even after subscription+time before producing content.
+- `skills/abdo-builds-things/design-system-from-reference/SKILL.md` — style-lock/proof-frame stage: one reference image -> measured design system for every screen/scene.
+
+Hard gates stay: approved start/proof frame before render, agent QC before delivery, break-even math before production spend, no invented numbers.
